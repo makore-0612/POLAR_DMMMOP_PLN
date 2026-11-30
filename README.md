@@ -231,13 +231,23 @@ Entrenar por idioma supera al modelo global en los 22 idiomas, por 4.6 a 5.9 pun
 | Chino (`zho`) | 49.6 | 0.785 | 0.776 | 0.793 | 0.553 | 0.569 |
 | **Promedio** | – | **0.748** | **0.750** | **0.716** | **0.500** | **0.496** |
 
+### 5.4 Comparación con el mejor puntaje oficial
+
+<p align="center"><img src="figures/fig_comparacion_ganadores.png" width="60%"/></p>
+
+<p align="center"><em><b>Figura 4.</b> F1 macro en prueba por idioma: nuestro sistema (RL por idioma en la subtarea 1, opción B en la subtarea 2) frente al mejor puntaje de la tabla oficial de SemEval-2026 Task 9.</em></p>
+
+La brecha promedio con el mejor puntaje es de 8.6 puntos en la subtarea 1 (0.748 contra 0.834) y de 15.2 en la subtarea 2 (0.500 contra 0.652). En la subtarea 1, los idiomas más cercanos son el persa (2.7 puntos) y el suajili (3.1), y los más lejanos, el chino (14.6), el italiano (14.5) y el polaco (13.5). En la subtarea 2, la brecha es menor en urdu (5.6) e hindi (6.3) y mayor en turco (32.1), italiano (30.5) y chino (29.1).
+
+La brecha casi se duplica de una subtarea a la otra, lo que concuerda con que la subtarea 2 acumula los errores de detección y la escasez de ejemplos en algunas etiquetas (§6). El italiano está entre los idiomas más rezagados en ambas subtareas. Que el mejor sistema obtenga 0.55 en la subtarea 2 sugiere que las etiquetas ausentes en entrenamiento pueden recuperarse con representaciones que transfieran conocimiento entre idiomas, algo que un modelo TF-IDF por idioma no puede hacer (§7).
+
 ---
 
 ## 6. Análisis y discusión
 
 <p align="center"><img src="figures/fig3_task2_f1_idioma_etiqueta.png" width="55%"/></p>
 
-<p align="center"><em><b>Figura 4.</b> F1 por idioma y etiqueta en la partición de prueba (subtarea 2, opción B). Los ceros explican la mayor parte del bajo rendimiento de los idiomas más débiles.</em></p>
+<p align="center"><em><b>Figura 5.</b> F1 por idioma y etiqueta en la partición de prueba (subtarea 2, opción B). Los ceros explican la mayor parte del bajo rendimiento de los idiomas más débiles.</em></p>
 
 Notamos que la subtarea 1 es el cuello de botella de la subtarea 2. Si la cascada usa la polarización verdadera en lugar de la predicha, la opción A pasa de 0.496 a 0.635 de F1 macro (+14 puntos) y mejora en los 22 idiomas. La mayor parte del error no está en distinguir el tipo, sino en decidir si el texto está polarizado. Cualquier mejora en la detección de polarización beneficiaría sobre todo a la opción A.
 
